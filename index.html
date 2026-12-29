@@ -49,7 +49,7 @@ canvas{position:fixed;inset:0;z-index:0;pointer-events:none;width:100%;height:10
 footer{white-space:nowrap}
 #gear{right:auto;left:14px}#panel{right:auto;left:12px;max-height:calc(100vh - 90px);overflow:auto}
 #book{display:block;font-family:"Big Shoulders Display","Arial Narrow",sans-serif;font-weight:900;font-size:64px;letter-spacing:.22em;margin-top:6px;-webkit-text-fill-color:#e9d3a0;color:#e9d3a0;opacity:0;transition:opacity 2.5s}
-#clk{position:fixed;top:12px;right:18px;z-index:7;display:none;font:900 40px "Big Shoulders Display",Arial,sans-serif;color:#e9d3a0;background:#0009;padding:4px 14px;border-radius:8px}
+#clk{position:fixed;bottom:19px;left:14px;z-index:4;pointer-events:none;display:none;font:900 34px "Big Shoulders Display",Arial,sans-serif;color:#e9d3a0;background:none;padding:0;text-shadow:0 0 10px rgba(0,0,0,.9),0 0 3px #000;opacity:.9}
 </style>
 </head>
 <body>
@@ -120,7 +120,7 @@ function fwLabel(){$("bFsl").textContent="Fireworks slower ("+Math.round(FWS*100
 function fwSet(x){FWS=Math.max(.4,Math.min(2.5,x));try{localStorage.setItem("nyeFWS",FWS)}catch(e){}fwLabel()}
 $("bFsl").onclick=function(){fwSet(FWS/1.2)};$("bFfa").onclick=function(){fwSet(FWS*1.2)};fwLabel();
 var clkOn=false,clkT;function clkTick(){$("clk").textContent=new Date().toLocaleTimeString()}
-function clkToggle(){clkOn=!clkOn;$("clk").style.display=clkOn?"block":"none";clearInterval(clkT);if(clkOn){clkTick();clkT=setInterval(clkTick,250)}$("bClk").textContent=clkOn?"Hide TV clock":"Show TV clock"}
+function clkToggle(){clkOn=!clkOn;$("clk").style.display=clkOn?"block":"none";clearInterval(clkT);if(clkOn){clkTick();clkT=setInterval(clkTick,250)}$("bClk").textContent=clkOn?"Hide TV clock":"Show TV clock";$("gear").style.left=clkOn?"190px":"14px"}
 $("bClk").onclick=clkToggle;
 function totLabel(){$("bTot").textContent="Booking line after: "+Math.round(FW_TOTAL/60000)+" min"}
 $("bTot").onclick=function(){FW_TOTAL=FW_TOTAL>=2700000?1800000:2700000;try{localStorage.setItem("nyeBook",FW_TOTAL)}catch(e){}totLabel()};totLabel();
