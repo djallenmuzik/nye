@@ -59,9 +59,9 @@ canvas{position:fixed;inset:0;z-index:0;pointer-events:none;width:100%;height:10
 #ringsvg{position:absolute;left:-40px;top:-40px;width:680px;height:680px;pointer-events:none;transform:rotate(-90deg);overflow:visible}
 #ring{fill:none;stroke:#f3d27a;stroke-width:7;stroke-linecap:round;stroke-dasharray:2130;stroke-dashoffset:2130;opacity:0;transition:opacity .6s;filter:drop-shadow(0 0 8px rgba(243,210,122,.8))}
 footer{white-space:nowrap}
-#gear{right:auto;left:14px}#panel{right:auto;left:12px;max-height:calc(100vh - 90px);overflow:auto}
+#gear{right:auto;left:calc(3.6vmin + 12px);bottom:calc(3.6vmin + 8px)}#panel{right:auto;left:calc(3.6vmin + 12px);bottom:calc(3.6vmin + 62px);max-height:calc(100vh - 140px);overflow:auto}
 #book{display:block;font-family:"Big Shoulders Display","Arial Narrow",sans-serif;font-weight:900;font-size:64px;letter-spacing:.22em;margin-top:6px;-webkit-text-fill-color:#e9d3a0;color:#e9d3a0;opacity:0;transition:opacity 2.5s}
-#clk{position:fixed;bottom:19px;left:14px;z-index:4;pointer-events:none;display:none;font:900 34px "Big Shoulders Display",Arial,sans-serif;color:#e9d3a0;background:none;padding:0;text-shadow:0 0 10px rgba(0,0,0,.9),0 0 3px #000;opacity:.9}
+#clk{position:fixed;bottom:calc(3.6vmin + 13px);left:calc(3.6vmin + 12px);z-index:4;pointer-events:none;display:none;font:900 34px "Big Shoulders Display",Arial,sans-serif;color:#e9d3a0;background:none;padding:0;text-shadow:0 0 10px rgba(0,0,0,.9),0 0 3px #000;opacity:.9}
 </style>
 </head>
 <body>
@@ -134,7 +134,7 @@ function fwLabel(){$("bFsl").textContent="Fireworks slower ("+Math.round(FWS*100
 function fwSet(x){FWS=Math.max(.4,Math.min(2.5,x));try{localStorage.setItem("nyeFWS",FWS)}catch(e){}fwLabel()}
 $("bFsl").onclick=function(){fwSet(FWS/1.2)};$("bFfa").onclick=function(){fwSet(FWS*1.2)};fwLabel();
 var clkOn=false,clkT;function clkTick(){$("clk").textContent=new Date().toLocaleTimeString()}
-function clkToggle(){clkOn=!clkOn;$("clk").style.display=clkOn?"block":"none";clearInterval(clkT);if(clkOn){clkTick();clkT=setInterval(clkTick,250)}$("bClk").textContent=clkOn?"Hide TV clock":"Show TV clock";$("gear").style.left=clkOn?"190px":"14px"}
+function clkToggle(){clkOn=!clkOn;$("clk").style.display=clkOn?"block":"none";clearInterval(clkT);if(clkOn){clkTick();clkT=setInterval(clkTick,250)}$("bClk").textContent=clkOn?"Hide TV clock":"Show TV clock";$("gear").style.left=clkOn?"calc(3.6vmin + 190px)":"calc(3.6vmin + 12px)"}
 $("bClk").onclick=clkToggle;
 addEventListener("keydown",function(e){if(e.key==="t"||e.key==="T")clkToggle()});
 var wl=null;function keepAwake(){try{if(navigator.wakeLock&&!wl)navigator.wakeLock.request("screen").then(function(l){wl=l;l.addEventListener("release",function(){wl=null})}).catch(function(){})}catch(e){}}
