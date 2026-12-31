@@ -101,8 +101,6 @@ body.vid footer{left:1425px;width:460px;top:765px;text-align:center}
 body.vid footer span{font-size:56px;margin:0 0 10px}
 body.vid .n{font-size:150px}
 body.vid #clock.final .n{font-size:310px}
-#bgv2{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;z-index:-1;display:none;opacity:0;pointer-events:none}
-body.vid #bgv2{display:block}
 </style>
 </head>
 <body>
@@ -218,21 +216,9 @@ function fwStart(ms,fullMs){fwEnd=Date.now()+ms;fwFull=Date.now()+fullMs;rk=[];p
 function fwStop(){fwEnd=0;rk=[];pt=[];cx.clearRect(0,0,cv.width,cv.height)}
 // Disco video: the new layout switches on only once the video is really playing
 var bv=$("bgv");bv.muted=true;
-// Seamless loop: a second copy fades in over the end of the first
-var bv2=bv.cloneNode();bv2.id="bgv2";bv2.removeAttribute("autoplay");bv2.muted=true;bv.parentNode.insertBefore(bv2,bv.nextSibling);
-bv.style.zIndex=-2;var vA=bv,vB=bv2,fading=false;
-setInterval(function(){
-  var d=vA.duration;if(fading||!(d>4)||vA.currentTime<d-1.4)return;
-  fading=true;var old=vA,nx=vB;nx.currentTime=0;
-  nx.play().then(function(){
-    nx.style.transition="none";nx.style.opacity=0;nx.style.zIndex=-1;old.style.zIndex=-2;void nx.offsetWidth;
-    nx.style.transition="opacity 1s linear";nx.style.opacity=1;vA=nx;vB=old;
-    setTimeout(function(){old.pause();old.currentTime=0;fading=false},1100);
-  }).catch(function(){fading=false});
-},100);
 function vidOn(){document.body.classList.add("vid")}
 bv.addEventListener("playing",vidOn);if(!bv.paused&&bv.readyState>2)vidOn();
-function vidPlay(){var q=vA.play();if(q)q.catch(function(){})}
+function vidPlay(){var q=bv.play();if(q)q.catch(function(){})}
 vidPlay();addEventListener("click",vidPlay);document.addEventListener("visibilitychange",function(){if(!document.hidden)vidPlay()});
 tick();setInterval(tick,200);
 })();
